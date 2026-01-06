@@ -86,17 +86,18 @@ module FeedbinCLI
       end
 
       # Add a quit option
-      choices << { name: 'Exit', value: :exit }
+      choices << { name: 'Quit', value: :exit }
 
       loop do
         begin
           selected = prompt.select(
-            "Select an entry to read (Press 'q' to quit):",
+            "Select an entry to read (type 'q' to Quit):",
             choices,
             per_page: 15,
             cycle: true,
             quiet: true,
-            keys: { quit: 'q', up: 'k', down: 'j' }
+            filter: true,
+            keys: { up: 'k', down: 'j' }
           )
           break if selected == :exit
 
